@@ -1156,13 +1156,9 @@ h3 {
   gap: 16px;
 }
 
-.review:nth-child(2) {
-  margin-top: 40px;
-}
-
 .review-msg {
   position: relative;
-  padding: 22px 24px;
+  padding: 24px 26px;
   border: 1px solid rgba(19, 20, 43, 0.06);
   border-radius: 22px 22px 22px 6px;
   background: #fff;
@@ -1170,7 +1166,7 @@ h3 {
     0 1px 2px rgba(19, 20, 43, 0.04),
     0 18px 40px rgba(19, 20, 43, 0.08);
   color: var(--graphite);
-  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  font-size: clamp(1.04rem, 1.25vw, 1.2rem);
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1.6;
@@ -1188,15 +1184,15 @@ h3 {
   display: grid;
   flex: none;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   overflow: hidden;
   border: 2px solid #fff;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent), var(--violet));
   box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
   color: #fff;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 800;
 }
 
@@ -1216,7 +1212,7 @@ h3 {
 
 .review-by b {
   display: block;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   letter-spacing: -0.01em;
 }
 
@@ -1224,7 +1220,7 @@ h3 {
   display: block;
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1233,10 +1229,6 @@ h3 {
   .reviews {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
-  }
-
-  .review:nth-child(2) {
-    margin-top: 0;
   }
 }
 
@@ -1451,8 +1443,8 @@ a.lcard:hover .lcard-media img {
 /* Clientes: logo en pastilla, siempre por encima del zoom de la foto */
 .lcard {
   isolation: isolate;
-  width: clamp(240px, 22vw, 300px);
-  border-radius: 22px;
+  width: clamp(260px, 25vw, 360px);
+  border-radius: 24px;
 }
 
 .lcard-media {
@@ -1474,9 +1466,9 @@ a.lcard:hover .lcard-media img {
   display: grid;
   place-items: center;
   width: 100%;
-  height: 78px;
-  margin-top: -36px;
-  padding: 12px 16px;
+  height: 86px;
+  margin-top: -40px;
+  padding: 12px 18px;
   border: 1px solid rgba(19, 20, 43, 0.06);
   border-radius: 16px;
   background: #fff;
@@ -1492,13 +1484,13 @@ a.lcard:hover .lcard-media img {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 50px;
+  max-height: 56px;
   object-fit: contain;
 }
 
 .lcard .tag {
   color: var(--muted);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
 }
 
 /* las que tienen sitio muestran una flecha al pasar el mouse */
@@ -2713,18 +2705,32 @@ a.lcard:hover .tag {
   }
 
   .lcard {
-    width: 214px;
-    border-radius: 18px;
+    width: 250px;
+    border-radius: 20px;
   }
 
   .lcard-logo {
-    height: 64px;
-    margin-top: -28px;
-    padding: 8px 12px;
+    height: 70px;
+    margin-top: -32px;
+    padding: 8px 14px;
   }
 
   .lcard-logo img {
-    max-height: 40px;
+    max-height: 46px;
+  }
+
+  [data-mode="story"] #clientes {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  [data-mode="story"] #clientes .sec-head {
+    gap: 10px;
+  }
+
+  [data-mode="story"] #clientes .marquee {
+    margin-top: 10px;
+    padding-bottom: 8px;
   }
 
   .cta-steps {
