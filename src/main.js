@@ -166,13 +166,11 @@ const plans = {
   servicios: () => [{ items: $$(".card"), kind: "deck", slot: 0.62, dur: 0.45 }],
   band: () => [{ items: $$(".stats li"), kind: "slide", slot: 0.3, dur: 0.5 }],
   productos: () => [{ items: [$("#productos .marquee")], kind: "zoom", slot: 0.45, dur: 0.5 }],
-  clientes: (narrow) =>
+  clientes: (narrow) => [
     narrow
-      ? [{ items: [$(".case"), ...$$(".quote")], kind: "pile", slot: 0.6, dur: 0.5 }]
-      : [
-          { items: [$(".case")], kind: "zoom", slot: 0.45, dur: 0.5 },
-          { items: $$(".quote"), kind: "pile", slot: 0.55, dur: 0.5 },
-        ],
+      ? { items: $$(".review"), kind: "pile", slot: 0.6, dur: 0.5 }
+      : { items: $$(".review"), kind: "fly", slot: 0.4, dur: 0.5 },
+  ],
   contacto: (narrow) => [
     narrow
       ? { items: [...$$(".person"), $(".cta-panel")], kind: "pile", slot: 0.55, dur: 0.5 }
@@ -269,15 +267,26 @@ function measure() {
 
 const progress = document.getElementById("progress");
 const mbar = document.querySelector(".mbar");
+const totop = document.getElementById("totop");
+
+// volver arriba: sin pasar por el handler de anclas, directo al inicio
+totop.addEventListener("click", () => {
+  scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  totop.blur();
+});
 
 function update(now) {
   queued = false;
   const y = scrollY;
   const vh = innerHeight;
   const max = root.scrollHeight - vh;
-  progress.style.setProperty("--p", max > 0 ? y / max : 0);
+  const p = max > 0 ? y / max : 0;
+  progress.style.setProperty("--p", p);
+  totop.style.setProperty("--p", p.toFixed(3));
   nav.classList.toggle("is-scrolled", y > 24);
   mbar.classList.toggle("is-show", y > vh * 0.6);
+  // aparece recién después de un par de pantallas, para no estorbar arriba
+  totop.classList.toggle("is-show", y > vh * 2);
   if (mode !== "story") return;
 
   // con mouse la rueda salta de a pasos: la animación sigue al scroll con un poco de inercia
