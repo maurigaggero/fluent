@@ -289,9 +289,7 @@ svg.fill use {
 .card::after,
 .person::after,
 .scard::after,
-.step::after,
-.pcard::after,
-.lcard::after {
+.step::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -312,9 +310,7 @@ svg.fill use {
 .card:hover::after,
 .person:hover::after,
 .scard:hover::after,
-.step:hover::after,
-.pcard:hover::after,
-.lcard:hover::after {
+.step:hover::after {
   background-position: -30% 0;
 }
 
@@ -1132,33 +1128,6 @@ h3 {
   line-height: 1.5;
 }
 
-.step-time {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding: 7px 12px;
-  border: 1px dashed rgba(165, 180, 252, 0.5);
-  border-radius: 999px;
-  color: var(--accent-soft);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.step:last-child .step-time {
-  border-color: rgba(255, 255, 255, 0.55);
-  color: #fff;
-}
-
-.step-time svg {
-  flex: none;
-  width: 15px;
-  height: 15px;
-}
-
 /* ---------- Clientes ---------- */
 
 .tag {
@@ -1406,27 +1375,10 @@ h3 {
   border-radius: 26px;
 }
 
-.pcard::before,
-.lcard::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(79, 70, 229, 0.14), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-
 .pcard:hover,
 a.lcard:hover {
   box-shadow: 0 30px 60px rgba(19, 20, 43, 0.14);
   transform: translateY(-6px);
-}
-
-.pcard:hover::before,
-.lcard:hover::before {
-  opacity: 1;
 }
 
 .pcard-media,
@@ -1496,15 +1448,11 @@ a.lcard:hover .lcard-media img {
   transform: translateX(4px);
 }
 
-/* Clientes: logo en pastilla, siempre por encima del brillo y el zoom */
+/* Clientes: logo en pastilla, siempre por encima del zoom de la foto */
 .lcard {
   isolation: isolate;
   width: clamp(240px, 22vw, 300px);
   border-radius: 22px;
-}
-
-.lcard::after {
-  z-index: 1;
 }
 
 .lcard-media {
@@ -2683,50 +2631,60 @@ a.lcard:hover .tag {
   }
 
   .band-in {
-    --pad: 16px;
+    --pad: 12px;
     padding-top: 30px;
-    padding-bottom: 16px;
+    padding-bottom: 12px;
   }
 
   .band-head {
-    padding: 0 6px;
+    padding: 0 8px;
   }
 
+  /* en el celular los pasos van en una columna a todo el ancho: ícono a la izquierda, texto al lado */
   .steps {
+    grid-template-columns: minmax(0, 1fr);
     margin-top: 24px;
     gap: 8px;
   }
 
   .step {
-    gap: 6px;
-    padding: 18px 16px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 14px;
+    padding: 16px 18px 16px 16px;
   }
 
   .step .chip {
-    width: 40px;
-    height: 40px;
-    margin-bottom: 8px;
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    margin: 0;
   }
 
+  /* a la altura del título, que es corto, para no pisar la descripción */
   .step-n {
-    top: 10px;
+    top: 12px;
     right: 14px;
-    font-size: 3rem;
+    font-size: 1.9rem;
+    -webkit-text-stroke-width: 1.2px;
+  }
+
+  .step h3 {
+    align-self: end;
+    font-size: 1.2rem;
   }
 
   .step p {
-    font-size: 0.9rem;
-  }
-
-  .step-time {
-    margin-top: 6px;
-    padding: 5px 10px;
-    font-size: 0.72rem;
+    grid-column: 2;
+    align-self: start;
+    font-size: 1rem;
+    line-height: 1.45;
   }
 
   .band {
-    margin: 0 10px;
-    border-radius: 28px;
+    margin: 0 6px;
+    border-radius: 26px;
   }
 
   .marquee-cards {

@@ -79,7 +79,7 @@ document.querySelectorAll("[data-loop]").forEach((track) => {
 });
 
 // ---------- Luz que sigue al cursor ----------
-document.querySelectorAll(".card, .pcard, .lcard").forEach((card) =>
+document.querySelectorAll(".card").forEach((card) =>
   card.addEventListener("pointermove", (e) => {
     const r = card.getBoundingClientRect();
     card.style.setProperty("--mx", `${e.clientX - r.left}px`);
