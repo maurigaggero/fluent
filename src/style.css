@@ -274,7 +274,6 @@ svg.fill use {
 
 .card,
 .person,
-.hcard:not(.hcard-dark),
 .pcard,
 .lcard {
   border: 1px solid rgba(255, 255, 255, 0.75);
@@ -289,9 +288,8 @@ svg.fill use {
 
 .card::after,
 .person::after,
-.hcard::after,
 .scard::after,
-.stats li::after,
+.step::after,
 .pcard::after,
 .lcard::after {
   content: "";
@@ -305,18 +303,16 @@ svg.fill use {
   pointer-events: none;
 }
 
-.hcard-dark::after,
 .scard-dark::after,
 .scard-accent::after,
-.stats li::after {
+.step::after {
   background-image: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.14) 50%, transparent 62%);
 }
 
 .card:hover::after,
 .person:hover::after,
-.hcard:hover::after,
 .scard:hover::after,
-.stats li:hover::after,
+.step:hover::after,
 .pcard:hover::after,
 .lcard:hover::after {
   background-position: -30% 0;
@@ -1067,17 +1063,19 @@ h3 {
   color: var(--accent-soft);
 }
 
-.stats {
+/* pasos del proceso: vidrio oscuro, número calado arriba a la derecha y duración abajo */
+.steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   margin-top: 56px;
+  list-style: none;
 }
 
-.stats li {
+.step {
   position: relative;
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   padding: 26px 24px;
   overflow: hidden;
@@ -1089,189 +1087,77 @@ h3 {
   -webkit-backdrop-filter: blur(14px);
 }
 
-.stats b {
-  font-size: clamp(2.4rem, 4vw, 3.4rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
+/* el último paso, el lanzamiento, va resaltado */
+.step:last-child {
+  border-color: rgba(165, 180, 252, 0.35);
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(168, 85, 247, 0.45), transparent 60%),
+    linear-gradient(160deg, rgba(79, 70, 229, 0.75), rgba(67, 56, 202, 0.55));
 }
 
-.stats span {
-  color: var(--accent-soft);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-/* ---------- Proceso: carrusel horizontal ---------- */
-
-.hs {
-  position: relative;
-  z-index: 1;
-}
-
-.hs-pin {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 44px;
-  padding: clamp(72px, 9vw, 120px) 0;
-}
-
-.hs-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  width: 100%;
-  max-width: var(--wrap);
-  margin: 0 auto;
-  padding: 0 var(--gut);
-}
-
-.hs-meter {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 14px;
-  font-family: var(--mono);
-  font-size: 0.85rem;
-}
-
-.hs-meter i {
-  width: 160px;
-  height: 2px;
-  overflow: hidden;
-  background: var(--line);
-}
-
-.hs-meter b {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-  transform: scaleX(var(--p, 0.2));
-  transform-origin: left;
-}
-
-.hs-viewport {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-left: var(--gut);
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-
-.hs-viewport::-webkit-scrollbar {
-  display: none;
-}
-
-.hs-track {
-  display: flex;
-  gap: 20px;
-  width: max-content;
-  padding: 8px var(--gut) 24px max(var(--gut), calc((100vw - var(--wrap)) / 2 + var(--gut)));
-  will-change: transform;
-}
-
-.hcard {
-  position: relative;
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 14px;
-  width: clamp(260px, 22vw, 320px);
-  min-height: 300px;
-  padding: 30px;
-  overflow: hidden;
-  border-radius: 28px;
-  scroll-snap-align: start;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
-}
-
-.hcard::before {
-  content: "";
+.step-n {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(79, 70, 229, 0.14), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s;
-  pointer-events: none;
-}
-
-.hcard:hover {
-  box-shadow: 0 30px 60px rgba(19, 20, 43, 0.14);
-  transform: translateY(-6px);
-}
-
-.hcard:hover::before {
-  opacity: 1;
-}
-
-.hcard-n {
-  position: absolute;
-  top: 18px;
-  right: 24px;
+  top: 14px;
+  right: 20px;
   color: transparent;
-  font-size: 5.5rem;
+  font-size: 4.2rem;
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 1;
-  -webkit-text-stroke: 1.5px rgba(19, 20, 43, 0.12);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.16);
 }
 
-.hcard .chip {
-  width: 52px;
-  height: 52px;
-  background: var(--accent);
+.step .chip {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  background: rgba(165, 180, 252, 0.16);
+  color: var(--accent-soft);
+}
+
+.step:last-child .chip {
+  background: rgba(255, 255, 255, 0.2);
   color: #fff;
 }
 
-.hcard h3 {
-  margin-top: auto;
-  font-size: 1.6rem;
+.step h3 {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
   font-weight: 800;
   letter-spacing: -0.025em;
 }
 
-.hcard p {
-  color: var(--muted);
+.step p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.98rem;
   line-height: 1.5;
 }
 
-.hcard-time {
+.step-time {
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
   gap: 8px;
-  margin-top: 6px;
-  padding: 8px 14px;
-  border: 1px dashed rgba(79, 70, 229, 0.45);
+  margin-top: auto;
+  padding: 7px 12px;
+  border: 1px dashed rgba(165, 180, 252, 0.5);
   border-radius: 999px;
-  color: var(--accent-deep);
+  color: var(--accent-soft);
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
-.hcard-time svg {
-  width: 16px;
-  height: 16px;
-}
-
-.hcard-dark {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 44px rgba(19, 20, 43, 0.2);
-  background:
-    radial-gradient(80% 70% at 100% 0%, rgba(79, 70, 229, 0.45), transparent 60%),
-    var(--ink);
+.step:last-child .step-time {
+  border-color: rgba(255, 255, 255, 0.55);
   color: #fff;
 }
 
-.hcard-dark p { color: rgba(255, 255, 255, 0.72); }
-.hcard-dark .hcard-n { -webkit-text-stroke-color: rgba(255, 255, 255, 0.16); }
-.hcard-dark .hcard-time { border-color: rgba(165, 180, 252, 0.5); color: var(--accent-soft); }
+.step-time svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
 
 /* ---------- Clientes ---------- */
 
@@ -1421,6 +1307,87 @@ h3 {
 
 @keyframes marquee {
   to { transform: translateX(calc(-50% - var(--gap) / 2)); }
+}
+
+/* ---------- Productos: carrusel horizontal ---------- */
+
+.hs {
+  position: relative;
+  z-index: 1;
+}
+
+.hs-pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 44px;
+  padding: clamp(72px, 9vw, 120px) 0;
+}
+
+.hs-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 var(--gut);
+}
+
+.hs-meter {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.hs-meter i {
+  width: 160px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.hs-meter b {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0.33));
+  transform-origin: left;
+}
+
+.hs-viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hs-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+/* la primera tarjeta arranca centrada y la última termina centrada: cada producto pasa al frente */
+.hs-track {
+  --card-w: clamp(280px, 36vw, 500px);
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  padding: 8px calc(50vw - var(--card-w) / 2) 24px;
+  will-change: transform;
+}
+
+.hs-track > .pcard {
+  width: var(--card-w);
+  scroll-snap-align: center;
+}
+
+.hs-track .pcard-media {
+  aspect-ratio: 16 / 10;
 }
 
 /* Productos: ilustración arriba, texto y dominio abajo */
@@ -2441,7 +2408,7 @@ a.lcard:hover .tag {
   transform: none;
 }
 
-/* Proceso: el carrusel avanza con el scroll y la tarjeta del centro queda al frente */
+/* Productos: la pista avanza con el scroll y la tarjeta del centro queda al frente */
 [data-mode="story"] .hs-pin {
   gap: clamp(20px, 4vh, 44px);
   padding: 0;
@@ -2455,7 +2422,7 @@ a.lcard:hover .tag {
   perspective: 1400px;
 }
 
-[data-mode="story"] .hcard {
+[data-mode="story"] .hs-track > .pcard {
   opacity: calc(1 - var(--k, 0) * 0.3);
   rotate: y calc(var(--d, 0) * -16deg);
   scale: calc(1 - var(--k, 0) * 0.1);
@@ -2523,7 +2490,7 @@ a.lcard:hover .tag {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1080px) {
-  .stats {
+  .steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2617,9 +2584,8 @@ a.lcard:hover .tag {
     align-items: flex-start;
   }
 
-  .hcard {
-    width: min(78vw, 300px);
-    min-height: 280px;
+  .hs-track {
+    --card-w: min(78vw, 300px);
   }
 
   .foot-in {
@@ -2716,13 +2682,46 @@ a.lcard:hover .tag {
     padding: 22px;
   }
 
-  .stats {
-    margin-top: 36px;
-    gap: 10px;
+  .band-in {
+    --pad: 16px;
+    padding-top: 30px;
+    padding-bottom: 16px;
   }
 
-  .stats li {
-    padding: 20px 18px;
+  .band-head {
+    padding: 0 6px;
+  }
+
+  .steps {
+    margin-top: 24px;
+    gap: 8px;
+  }
+
+  .step {
+    gap: 6px;
+    padding: 18px 16px;
+  }
+
+  .step .chip {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 8px;
+  }
+
+  .step-n {
+    top: 10px;
+    right: 14px;
+    font-size: 3rem;
+  }
+
+  .step p {
+    font-size: 0.9rem;
+  }
+
+  .step-time {
+    margin-top: 6px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
   }
 
   .band {

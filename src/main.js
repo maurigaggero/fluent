@@ -68,28 +68,6 @@ const spy = new IntersectionObserver(
 );
 if (mode === "static") sections.forEach((s) => s && spy.observe(s));
 
-// ---------- Contadores ----------
-const countObs = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      countObs.unobserve(e.target);
-      const el = e.target;
-      const [, num, suffix] = el.textContent.match(/^(\d+)(.*)$/) ?? [];
-      if (!num) return;
-      const target = Number(num);
-      const start = performance.now();
-      const step = (now) => {
-        const p = Math.min(Math.max((now - start) / 1400, 0), 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suffix;
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }),
-  { threshold: 0.6 }
-);
-if (!reduced) document.querySelectorAll("[data-count]").forEach((c) => countObs.observe(c));
-
 // ---------- Carruseles infinitos: duplicamos el contenido ----------
 document.querySelectorAll("[data-loop]").forEach((track) => {
   [...track.children].forEach((item) => {
@@ -101,7 +79,7 @@ document.querySelectorAll("[data-loop]").forEach((track) => {
 });
 
 // ---------- Luz que sigue al cursor ----------
-document.querySelectorAll(".card, .hcard, .pcard, .lcard").forEach((card) =>
+document.querySelectorAll(".card, .pcard, .lcard").forEach((card) =>
   card.addEventListener("pointermove", (e) => {
     const r = card.getBoundingClientRect();
     card.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -112,7 +90,7 @@ document.querySelectorAll(".card, .hcard, .pcard, .lcard").forEach((card) =>
 // ---------- Tarjetas apiladas (modo estático) ----------
 document.querySelectorAll(".scard").forEach((c, i) => c.style.setProperty("--i", i));
 
-// ---------- Proceso: carrusel horizontal ----------
+// ---------- Productos: carrusel horizontal ----------
 const hsTrack = document.getElementById("hs-track");
 const hsViewport = document.getElementById("hs-viewport");
 const hsBar = document.getElementById("hs-bar");
@@ -133,6 +111,7 @@ const measureHcards = () => {
   });
 };
 
+// sin el recorrido (movimiento reducido) la pista se desliza a mano y el medidor la sigue
 hsViewport.addEventListener(
   "scroll",
   () => {
@@ -163,8 +142,7 @@ const fine = matchMedia("(hover: hover) and (pointer: fine)");
 const plans = {
   nosotros: () => [{ items: $$(".scard"), kind: "pile", slot: 0.6, dur: 0.5 }],
   servicios: () => [{ items: $$(".card"), kind: "slide", slot: 0.3, dur: 0.45 }],
-  band: () => [{ items: $$(".stats li"), kind: "slide", slot: 0.3, dur: 0.5 }],
-  productos: () => [{ items: [$("#productos .marquee")], kind: "zoom", slot: 0.45, dur: 0.5 }],
+  band: () => [{ items: $$(".step"), kind: "slide", slot: 0.3, dur: 0.5 }],
   clientes: (narrow) => [
     narrow
       ? { items: $$(".review"), kind: "pile", slot: 0.6, dur: 0.5 }
@@ -189,7 +167,8 @@ const chapters = $$(".ch").map((el, i, all) => {
     id: stage.id || null,
     first: i === 0,
     last: i === all.length - 1,
-    fit: name !== "hero" && name !== "hs",
+    hs: stage.contains(hsTrack),
+    fit: name !== "hero" && !stage.contains(hsTrack),
     items: [], piles: [], top: 0, len: 1, done: 0,
   };
 });
@@ -263,7 +242,8 @@ function measure() {
   hsDistance = Math.max(0, hsTrack.scrollWidth - innerWidth);
 
   chapters.forEach((ch, i) => {
-    if (ch.name === "hs") ch.done = ENTER + hsDistance / pinH;
+    // la pista recorre lo que sobresale de la pantalla: un píxel de avance por cada píxel de scroll
+    if (ch.hs) ch.done = ENTER + hsDistance / pinH;
     const hold = ch.done > 0 ? HOLD : 0;
     ch.len = ch.done + hold + (ch.last ? 0 : 1);
     ch.el.style.height = `${(ch.len + 1) * pinH}px`;
@@ -338,7 +318,7 @@ function update(now) {
       }
     });
 
-    if (ch.name === "hs") {
+    if (ch.hs) {
       const p = ch.done > ENTER ? seg(v, ENTER, ch.done) : 0;
       const shift = -p * hsDistance;
       hsTrack.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
