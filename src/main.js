@@ -171,6 +171,7 @@ const plans = {
       ? { items: $$(".review"), kind: "pile", slot: 0.6, dur: 0.5 }
       : { items: $$(".review"), kind: "fly", slot: 0.4, dur: 0.5 },
   ],
+  faq: () => [{ items: $$(".faq-item"), kind: "slide", slot: 0.2, dur: 0.4 }],
   contacto: (narrow) => [
     narrow
       ? { items: [...$$(".person"), $(".cta-panel")], kind: "pile", slot: 0.55, dur: 0.5 }
@@ -241,6 +242,21 @@ function build() {
   });
 }
 
+// con un acordeón la altura cambia al abrir: se mide con cada respuesta abierta y se toma la mayor,
+// así la escala no salta al tocar una pregunta y ninguna respuesta queda fuera de pantalla
+const tallest = (stage) => {
+  const items = [...stage.querySelectorAll("details")];
+  if (!items.length) return stage.offsetHeight;
+  const was = items.map((d) => d.open);
+  let h = 0;
+  items.forEach((d) => {
+    items.forEach((o) => (o.open = o === d));
+    h = Math.max(h, stage.offsetHeight);
+  });
+  items.forEach((d, i) => (d.open = was[i]));
+  return h;
+};
+
 function measure() {
   if (mode !== "story") return;
   pinH = chapters[0].pin.clientHeight;
@@ -257,7 +273,7 @@ function measure() {
     if (ch.fit) {
       const cs = getComputedStyle(ch.pin);
       const room = ch.pin.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      put(ch.stage, "--fit", Math.min(1, room / ch.stage.offsetHeight));
+      put(ch.stage, "--fit", Math.min(1, room / tallest(ch.stage)));
     }
   });
   chapters.forEach((ch) => (ch.top = docTop(ch.el)));
