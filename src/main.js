@@ -134,6 +134,8 @@ const ease = (t) => t * t * (3 - 2 * t);
 
 const ENTER = 0.7;
 const HOLD = 0.5;
+// desarrollos propios: píxeles de scroll por cada píxel que avanza la pista horizontal
+const HS_SLOW = 2;
 const narrowMQ = matchMedia("(max-width: 900px)");
 const fine = matchMedia("(hover: hover) and (pointer: fine)");
 
@@ -141,12 +143,12 @@ const fine = matchMedia("(hover: hover) and (pointer: fine)");
 // fly: suben desde abajo creciendo · slide: entran desde la derecha · zoom: crecen en el lugar
 const plans = {
   nosotros: () => [{ items: $$(".scard"), kind: "pile", slot: 0.6, dur: 0.5 }],
-  servicios: () => [{ items: $$(".card"), kind: "slide", slot: 0.3, dur: 0.45 }],
-  band: () => [{ items: $$(".step"), kind: "slide", slot: 0.3, dur: 0.5 }],
+  servicios: () => [{ items: $$(".card"), kind: "slide", slot: 0.6, dur: 0.6 }],
+  band: () => [{ items: $$(".step"), kind: "slide", slot: 0.6, dur: 0.6 }],
   clientes: (narrow) => [
     narrow
-      ? { items: $$(".review"), kind: "pile", slot: 0.6, dur: 0.5 }
-      : { items: $$(".review"), kind: "fly", slot: 0.4, dur: 0.5 },
+      ? { items: $$(".review"), kind: "pile", slot: 0.75, dur: 0.6 }
+      : { items: $$(".review"), kind: "fly", slot: 0.7, dur: 0.6 },
   ],
   faq: () => [{ items: $$(".faq-item"), kind: "slide", slot: 0.2, dur: 0.4 }],
   contacto: (narrow) => [
@@ -242,8 +244,8 @@ function measure() {
   hsDistance = Math.max(0, hsTrack.scrollWidth - innerWidth);
 
   chapters.forEach((ch, i) => {
-    // la pista recorre lo que sobresale de la pantalla: un píxel de avance por cada píxel de scroll
-    if (ch.hs) ch.done = ENTER + hsDistance / pinH;
+    // la pista recorre lo que sobresale de la pantalla: HS_SLOW píxeles de scroll por cada píxel de avance
+    if (ch.hs) ch.done = ENTER + (hsDistance / pinH) * HS_SLOW;
     const hold = ch.done > 0 ? HOLD : 0;
     ch.len = ch.done + hold + (ch.last ? 0 : 1);
     ch.el.style.height = `${(ch.len + 1) * pinH}px`;
